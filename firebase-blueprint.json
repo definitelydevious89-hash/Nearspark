@@ -1,0 +1,309 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered local dating user profile screened for PG-13 photo compliance and gated by admin approval.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the account owner" },
+        "displayName": { "type": "string", "description": "Public display name (2-40 chars)" },
+        "age": { "type": "integer", "description": "Verified adult age (18+)" },
+        "city": { "type": "string", "description": "Neighborhood or city name" },
+        "bio": { "type": "string", "description": "Short personal bio (max 300 chars)" },
+        "interests": { "type": "array", "description": "Up to 8 interest tags for shared-interest matching" },
+        "photoData": { "type": "string", "description": "Base64 JPEG thumbnail or bundled drawable key" },
+        "aiPhotoVerdict": { "type": "string", "description": "AI nudity and safety check summary" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"], "description": "Admin approval workflow status" },
+        "rejectionReason": { "type": "string", "description": "Optional reason when rejected by admin" },
+        "latitude": { "type": "number", "description": "Coarse latitude rounded to neighborhood precision" },
+        "longitude": { "type": "number", "description": "Coarse longitude rounded to neighborhood precision" },
+        "onlineNow": { "type": "boolean", "description": "Whether the user currently has the app open in foreground" },
+        "lastActiveAt": { "type": "string", "format": "date-time", "description": "Timestamp of latest presence heartbeat" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp" }
+      },
+      "required": ["userId", "displayName", "age", "city", "bio", "interests", "photoData", "aiPhotoVerdict", "status", "latitude", "longitude", "createdAt", "updatedAt"]
+    },
+    "UserLike": {
+      "title": "UserLike",
+      "description": "Directional spark/like from one approved user to another with shared interests.",
+      "type": "object",
+      "properties": {
+        "fromUserId": { "type": "string" },
+        "toUserId": { "type": "string" },
+        "sharedInterests": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUserId", "toUserId", "sharedInterests", "createdAt"]
+    },
+    "UserMatch": {
+      "title": "UserMatch",
+      "description": "Mutual match between two approved local users enabling direct chat.",
+      "type": "object",
+      "properties": {
+        "userAId": { "type": "string" },
+        "userBId": { "type": "string" },
+        "userAName": { "type": "string" },
+        "userBName": { "type": "string" },
+        "userAPhoto": { "type": "string" },
+        "userBPhoto": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "sharedInterests": { "type": "array" },
+        "lastMessage": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userAId", "userBId", "userAName", "userBName", "userAPhoto", "userBPhoto", "participantIds", "sharedInterests", "lastMessage", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Direct chat message inside a mutual match.",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchId", "senderId", "senderName", "participantIds", "text", "createdAt"]
+    },
+    "LiveStream": {
+      "title": "LiveStream",
+      "description": "Nearby live stream broadcast monitored by the live AI safety bot.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string" },
+        "hostName": { "type": "string" },
+        "hostPhoto": { "type": "string" },
+        "title": { "type": "string" },
+        "city": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "interests": { "type": "array" },
+        "status": { "type": "string", "enum": ["live", "ended", "flagged"] },
+        "viewerCount": { "type": "integer" },
+        "botStatus": { "type": "string" },
+        "violationCount": { "type": "integer" },
+        "coHostIds": { "type": "array" },
+        "coHostNames": { "type": "array" },
+        "pendingGuestIds": { "type": "array" },
+        "pendingGuestNames": { "type": "array" },
+        "spotlightItem": { "type": "string" },
+        "stageBackground": { "type": "string" },
+        "beautyFilter": { "type": "string" },
+        "activeGesture": { "type": "string" },
+        "gestureSender": { "type": "string" },
+        "battleActive": { "type": "boolean" },
+        "battleOpponentName": { "type": "string" },
+        "battleHostScore": { "type": "integer" },
+        "battleOpponentScore": { "type": "integer" },
+        "battleEndsAtMs": { "type": "integer" },
+        "totalGiftSparks": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostId", "hostName", "hostPhoto", "title", "city", "latitude", "longitude", "interests", "status", "viewerCount", "botStatus", "violationCount", "createdAt", "updatedAt"]
+    },
+    "VideoCallSession": {
+      "title": "VideoCallSession",
+      "description": "One-on-one video call state between two matched users.",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string" },
+        "callerId": { "type": "string" },
+        "callerName": { "type": "string" },
+        "calleeId": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "status": { "type": "string", "enum": ["ringing", "active", "ended"] },
+        "callerCameraOn": { "type": "boolean" },
+        "calleeCameraOn": { "type": "boolean" },
+        "callerMicMuted": { "type": "boolean" },
+        "calleeMicMuted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchId", "callerId", "callerName", "calleeId", "participantIds", "status", "callerCameraOn", "calleeCameraOn", "callerMicMuted", "calleeMicMuted", "createdAt", "updatedAt"]
+    },
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Viewer and streamer XP levels, Spark Coins wallet, favorite creators, and daily/weekly challenge progress.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "viewerXp": { "type": "integer" },
+        "streamerXp": { "type": "integer" },
+        "sparkCoins": { "type": "integer" },
+        "favoriteHostIds": { "type": "array" },
+        "claimedChallengeIds": { "type": "array" },
+        "swipesToday": { "type": "integer" },
+        "liveEngagementsToday": { "type": "integer" },
+        "hostedSessionsToday": { "type": "integer" },
+        "chatsAndCallsWeek": { "type": "integer" },
+        "battleAndGiftScoreWeek": { "type": "integer" },
+        "dailyKey": { "type": "string" },
+        "weeklyKey": { "type": "string" },
+        "totalGiftsSent": { "type": "integer" },
+        "totalGiftsReceived": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "viewerXp", "streamerXp", "sparkCoins", "favoriteHostIds", "claimedChallengeIds", "swipesToday", "liveEngagementsToday", "hostedSessionsToday", "chatsAndCallsWeek", "battleAndGiftScoreWeek", "dailyKey", "weeklyKey", "totalGiftsSent", "totalGiftsReceived", "createdAt", "updatedAt"]
+    },
+    "LiveComment": {
+      "title": "LiveComment",
+      "description": "Comment or live bot moderation event inside a live stream room.",
+      "type": "object",
+      "properties": {
+        "streamId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "text": { "type": "string" },
+        "botMessage": { "type": "boolean" },
+        "flagged": { "type": "boolean" },
+        "botReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["streamId", "authorId", "authorName", "text", "botMessage", "flagged", "createdAt"]
+    },
+    "ModerationAlert": {
+      "title": "ModerationAlert",
+      "description": "Violation alert logged by the live bot or photo screener for admin review.",
+      "type": "object",
+      "properties": {
+        "streamId": { "type": "string" },
+        "targetUserId": { "type": "string" },
+        "targetUserName": { "type": "string" },
+        "reporterId": { "type": "string" },
+        "source": { "type": "string", "enum": ["live_bot", "photo_check", "user_report"] },
+        "severity": { "type": "string", "enum": ["warning", "violation"] },
+        "reason": { "type": "string" },
+        "excerpt": { "type": "string" },
+        "resolved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetUserId", "targetUserName", "reporterId", "source", "severity", "reason", "excerpt", "resolved", "createdAt", "updatedAt"]
+    },
+    "SupportThread": {
+      "title": "SupportThread",
+      "description": "User-to-admin support conversation thread.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "subject": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "userEmail", "subject", "lastMessage", "status", "createdAt", "updatedAt"]
+    },
+    "SupportMessage": {
+      "title": "SupportMessage",
+      "description": "Individual message inside a user-to-admin support thread.",
+      "type": "object",
+      "properties": {
+        "threadId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "fromAdmin": { "type": "boolean" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["threadId", "senderId", "senderName", "fromAdmin", "text", "createdAt"]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "Worldwide public chat room where users from any location can connect and chat in real time.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Room title (3-60 chars)" },
+        "topic": { "type": "string", "description": "Room category or vibe (2-40 chars)" },
+        "description": { "type": "string", "description": "Short room description (max 200 chars)" },
+        "creatorId": { "type": "string", "description": "UID of the room creator" },
+        "creatorName": { "type": "string", "description": "Display name of creator" },
+        "lastMessage": { "type": "string", "description": "Preview of the latest message" },
+        "messageCount": { "type": "integer", "description": "Total posted message count" },
+        "status": { "type": "string", "enum": ["open", "closed"], "description": "Room lifecycle status" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp" }
+      },
+      "required": ["title", "topic", "description", "creatorId", "creatorName", "lastMessage", "messageCount", "status", "createdAt", "updatedAt"]
+    },
+    "ChatRoomMessage": {
+      "title": "ChatRoomMessage",
+      "description": "Message inside a worldwide public chat room, including PG-13 safety bot notices.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderCity": { "type": "string" },
+        "senderPhoto": { "type": "string" },
+        "text": { "type": "string" },
+        "botMessage": { "type": "boolean" },
+        "flagged": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "senderId", "senderName", "senderCity", "senderPhoto", "text", "botMessage", "flagged", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User dating profiles gated by admin approval"
+    },
+    "/likes/{likeId}": {
+      "schema": { "$ref": "#/entities/UserLike" },
+      "description": "Directional likes between approved locals"
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/UserMatch" },
+      "description": "Mutual matches between approved locals"
+    },
+    "/matches/{matchId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Real-time 1-on-1 chat messages for a match"
+    },
+    "/chatRooms/{roomId}": {
+      "schema": { "$ref": "#/entities/ChatRoom" },
+      "description": "Worldwide public chat rooms open to users everywhere"
+    },
+    "/chatRooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatRoomMessage" },
+      "description": "Real-time messages in a worldwide public chat room"
+    },
+    "/videoCalls/{matchId}": {
+      "schema": { "$ref": "#/entities/VideoCallSession" },
+      "description": "Real-time 1-on-1 video chat state for a mutual match"
+    },
+    "/userProgress/{userId}": {
+      "schema": { "$ref": "#/entities/UserProgress" },
+      "description": "Viewer/streamer XP levels, Spark Coins, favorite hosts, and challenges"
+    },
+    "/liveStreams/{streamId}": {
+      "schema": { "$ref": "#/entities/LiveStream" },
+      "description": "Nearby user live streams with co-hosts, battles, spotlight, gestures, and safety bot"
+    },
+    "/liveStreams/{streamId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/LiveComment" },
+      "description": "Live chat messages, gift notices, and safety bot alerts within a live stream"
+    },
+    "/moderationAlerts/{alertId}": {
+      "schema": { "$ref": "#/entities/ModerationAlert" },
+      "description": "Safety violation alerts for admin review"
+    },
+    "/supportThreads/{threadId}": {
+      "schema": { "$ref": "#/entities/SupportThread" },
+      "description": "Support conversations between users and Admin"
+    },
+    "/supportThreads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/SupportMessage" },
+      "description": "Messages in a user-to-admin support conversation"
+    }
+  }
+}

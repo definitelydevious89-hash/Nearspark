@@ -1,0 +1,6 @@
+{
+  "name": "NearSpark",
+  "description": "A local discovery and live streaming app with QuickPick swiping, 1-on-1 text and video chat, live battles with co-hosts and stage effects, virtual gifts, levels, challenges, and AI safety moderation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
